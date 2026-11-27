@@ -1,10 +1,12 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text } from 'react-native';
+import { Page } from '../components/ui';
+import { styles } from '../styles';
 
 const HomeScreen = () => (
-  <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-    <Text>VitaCare</Text>
-  </View>
+  <Page>
+    <Text style={styles.title}>VitaCare</Text>
+  </Page>
 );
 
 export default HomeScreen;

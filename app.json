@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "VitaCare",
+    "slug": "vitacare-front",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/vitacare.png",
+    "scheme": "vitacare",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "icon": "./assets/images/vitacare.png"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0f8f74",
+        "foregroundImage": "./assets/images/vitacare.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/vitacare.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0f8f74",
+          "image": "./assets/images/vitacare.png",
+          "imageWidth": 76
+        }
+      ],
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
+}

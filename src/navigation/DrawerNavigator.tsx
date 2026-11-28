@@ -6,13 +6,17 @@ import TopBar from '../components/TopBar';
 import { useMobile } from '../components/ui';
 import { fonts } from '../styles';
 import CidDetailScreen from '../screens/CidDetailScreen';
+import MedicalHistoryDetailScreen from '../screens/MedicalHistoryDetailScreen';
 import MedicationDetailScreen from '../screens/MedicationDetailScreen';
 import CidsScreen, { Cid } from '../screens/CidsScreen';
 import CreateCidScreen from '../screens/CreateCidScreen';
+import CreateMedicalHistoryScreen from '../screens/CreateMedicalHistoryScreen';
 import CreateMedicationScreen from '../screens/CreateMedicationScreen';
 import EditCidScreen from '../screens/EditCidScreen';
+import EditMedicalHistoryScreen from '../screens/EditMedicalHistoryScreen';
 import EditMedicationScreen from '../screens/EditMedicationScreen';
 import HomeScreen from '../screens/HomeScreen';
+import MedicalHistoriesScreen, { MedicalHistory } from '../screens/MedicalHistoriesScreen';
 import MedicationsScreen, { Medication } from '../screens/MedicationsScreen';
 
 
@@ -26,6 +30,10 @@ export type DrawerParamList = {
   CreateMedication: undefined;
   EditMedication: { medication: Medication };
   MedicationDetail: { medication: Medication };
+  MedicalHistories: undefined;
+  CreateMedicalHistory: undefined;
+  EditMedicalHistory: { history: MedicalHistory };
+  MedicalHistoryDetail: { history: MedicalHistory };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -100,6 +108,29 @@ const DrawerNavigator = () => {
         name="MedicationDetail"
         component={MedicationDetailScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Medicamento' }}
+      />
+      <Drawer.Screen
+        name="MedicalHistories"
+        component={MedicalHistoriesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="book-outline" size={size} color={color} />,
+          title: 'Históricos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateMedicalHistory"
+        component={CreateMedicalHistoryScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo histórico' }}
+      />
+      <Drawer.Screen
+        name="EditMedicalHistory"
+        component={EditMedicalHistoryScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar histórico' }}
+      />
+      <Drawer.Screen
+        name="MedicalHistoryDetail"
+        component={MedicalHistoryDetailScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Histórico' }}
       />
     </Drawer.Navigator>
   );

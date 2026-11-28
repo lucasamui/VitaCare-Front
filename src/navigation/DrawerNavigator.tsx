@@ -5,11 +5,19 @@ import CustomDrawerContent from '../components/CustomDrawerContent';
 import TopBar from '../components/TopBar';
 import { useMobile } from '../components/ui';
 import { fonts } from '../styles';
+import CidDetailScreen from '../screens/CidDetailScreen';
+import CidsScreen, { Cid } from '../screens/CidsScreen';
+import CreateCidScreen from '../screens/CreateCidScreen';
+import EditCidScreen from '../screens/EditCidScreen';
 import HomeScreen from '../screens/HomeScreen';
 
 
 export type DrawerParamList = {
   Home: undefined;
+  Cids: undefined;
+  CreateCid: undefined;
+  EditCid: { cid: Cid };
+  CidDetail: { cid: Cid };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -38,6 +46,29 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
           title: 'Início',
         }}
+      />
+      <Drawer.Screen
+        name="Cids"
+        component={CidsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="pricetag-outline" size={size} color={color} />,
+          title: 'CIDs',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateCid"
+        component={CreateCidScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo CID' }}
+      />
+      <Drawer.Screen
+        name="EditCid"
+        component={EditCidScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar CID' }}
+      />
+      <Drawer.Screen
+        name="CidDetail"
+        component={CidDetailScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'CID' }}
       />
     </Drawer.Navigator>
   );

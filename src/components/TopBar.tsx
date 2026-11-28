@@ -13,6 +13,7 @@ const ROW_MIN_WIDTH = 1100;
 // Itens do menu: tela da lista, texto, ícone e as telas que deixam o item ativo
 const MENU = [
   { route: 'Patients', label: 'Pacientes', Icon: UserRound, group: ['Patients', 'CreatePatient', 'EditPatient', 'PatientDetail'] },
+  { route: 'Doctors', label: 'Médicos', Icon: BriefcaseMedical, group: ['Doctors', 'CreateDoctor', 'EditDoctor', 'DoctorDetail'] },
   null,
   { route: 'Cids', label: 'CIDs', Icon: Hash, group: ['Cids', 'CreateCid', 'EditCid', 'CidDetail'] },
   { route: 'Medications', label: 'Medicamentos', Icon: Tablets, group: ['Medications', 'CreateMedication', 'EditMedication', 'MedicationDetail'] },

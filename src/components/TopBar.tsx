@@ -1,5 +1,5 @@
 import {
-  Hash, Menu, Tablets,
+  Hash, Menu, NotebookPen, Tablets,
 } from 'lucide-react-native';
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -14,6 +14,7 @@ const ROW_MIN_WIDTH = 1100;
 const MENU = [
   { route: 'Cids', label: 'CIDs', Icon: Hash, group: ['Cids', 'CreateCid', 'EditCid', 'CidDetail'] },
   { route: 'Medications', label: 'Medicamentos', Icon: Tablets, group: ['Medications', 'CreateMedication', 'EditMedication', 'MedicationDetail'] },
+  { route: 'MedicalHistories', label: 'Históricos', Icon: NotebookPen, group: ['MedicalHistories', 'CreateMedicalHistory', 'EditMedicalHistory', 'MedicalHistoryDetail'] },
 ];
 
 // Menu superior do VitaCare, usado como cabeçalho de todas as telas do Drawer

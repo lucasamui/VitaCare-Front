@@ -1,3 +1,5 @@
+import { ConfirmProvider } from '@/components/ConfirmModal';
+import { ToastProvider } from '@/components/Toast';
 import DrawerNavigator from '@/navigation/DrawerNavigator';
 import { RedHatDisplay_800ExtraBold } from '@expo-google-fonts/red-hat-display';
 import { RedHatMono_400Regular } from '@expo-google-fonts/red-hat-mono';
@@ -34,9 +36,13 @@ const App = () => {
 
   return (
     <SafeAreaProvider>
+      <ToastProvider>
+        <ConfirmProvider>
           <NavigationContainer>
             <DrawerNavigator />
           </NavigationContainer>
+        </ConfirmProvider>
+      </ToastProvider>
     </SafeAreaProvider>
   );
 };

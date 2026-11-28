@@ -6,10 +6,14 @@ import TopBar from '../components/TopBar';
 import { useMobile } from '../components/ui';
 import { fonts } from '../styles';
 import CidDetailScreen from '../screens/CidDetailScreen';
+import MedicationDetailScreen from '../screens/MedicationDetailScreen';
 import CidsScreen, { Cid } from '../screens/CidsScreen';
 import CreateCidScreen from '../screens/CreateCidScreen';
+import CreateMedicationScreen from '../screens/CreateMedicationScreen';
 import EditCidScreen from '../screens/EditCidScreen';
+import EditMedicationScreen from '../screens/EditMedicationScreen';
 import HomeScreen from '../screens/HomeScreen';
+import MedicationsScreen, { Medication } from '../screens/MedicationsScreen';
 
 
 export type DrawerParamList = {
@@ -18,6 +22,10 @@ export type DrawerParamList = {
   CreateCid: undefined;
   EditCid: { cid: Cid };
   CidDetail: { cid: Cid };
+  Medications: undefined;
+  CreateMedication: undefined;
+  EditMedication: { medication: Medication };
+  MedicationDetail: { medication: Medication };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -69,6 +77,29 @@ const DrawerNavigator = () => {
         name="CidDetail"
         component={CidDetailScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'CID' }}
+      />
+      <Drawer.Screen
+        name="Medications"
+        component={MedicationsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="eyedrop-outline" size={size} color={color} />,
+          title: 'Medicamentos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateMedication"
+        component={CreateMedicationScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo medicamento' }}
+      />
+      <Drawer.Screen
+        name="EditMedication"
+        component={EditMedicationScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar medicamento' }}
+      />
+      <Drawer.Screen
+        name="MedicationDetail"
+        component={MedicationDetailScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Medicamento' }}
       />
     </Drawer.Navigator>
   );

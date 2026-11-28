@@ -12,8 +12,12 @@ import CidsScreen, { Cid } from '../screens/CidsScreen';
 import CreateCidScreen from '../screens/CreateCidScreen';
 import CreateMedicalHistoryScreen from '../screens/CreateMedicalHistoryScreen';
 import CreateMedicationScreen from '../screens/CreateMedicationScreen';
+import CreateDoctorScreen from '../screens/CreateDoctorScreen';
 import CreatePatientScreen from '../screens/CreatePatientScreen';
+import DoctorDetailScreen from '../screens/DoctorDetailScreen';
+import DoctorsScreen, { Doctor } from '../screens/DoctorsScreen';
 import EditCidScreen from '../screens/EditCidScreen';
+import EditDoctorScreen from '../screens/EditDoctorScreen';
 import EditPatientScreen from '../screens/EditPatientScreen';
 import PatientDetailScreen from '../screens/PatientDetailScreen';
 import EditMedicalHistoryScreen from '../screens/EditMedicalHistoryScreen';
@@ -30,6 +34,10 @@ export type DrawerParamList = {
   CreatePatient: undefined;
   EditPatient: { patient: Patient };
   PatientDetail: { patient: Patient };
+  Doctors: undefined;
+  CreateDoctor: undefined;
+  EditDoctor: { doctor: Doctor };
+  DoctorDetail: { doctor: Doctor };
   Cids: undefined;
   CreateCid: undefined;
   EditCid: { cid: Cid };
@@ -93,6 +101,29 @@ const DrawerNavigator = () => {
         name="PatientDetail"
         component={PatientDetailScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Ficha do paciente' }}
+      />
+      <Drawer.Screen
+        name="Doctors"
+        component={DoctorsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} />,
+          title: 'Médicos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateDoctor"
+        component={CreateDoctorScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo médico' }}
+      />
+      <Drawer.Screen
+        name="EditDoctor"
+        component={EditDoctorScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar médico' }}
+      />
+      <Drawer.Screen
+        name="DoctorDetail"
+        component={DoctorDetailScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Ficha do médico' }}
       />
       <Drawer.Screen
         name="Cids"

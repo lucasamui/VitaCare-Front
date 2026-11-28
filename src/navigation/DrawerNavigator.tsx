@@ -6,18 +6,30 @@ import TopBar from '../components/TopBar';
 import { useMobile } from '../components/ui';
 import { fonts } from '../styles';
 import CidDetailScreen from '../screens/CidDetailScreen';
+import MedicalHistoryDetailScreen from '../screens/MedicalHistoryDetailScreen';
 import MedicationDetailScreen from '../screens/MedicationDetailScreen';
 import CidsScreen, { Cid } from '../screens/CidsScreen';
 import CreateCidScreen from '../screens/CreateCidScreen';
+import CreateMedicalHistoryScreen from '../screens/CreateMedicalHistoryScreen';
 import CreateMedicationScreen from '../screens/CreateMedicationScreen';
+import CreatePatientScreen from '../screens/CreatePatientScreen';
 import EditCidScreen from '../screens/EditCidScreen';
+import EditPatientScreen from '../screens/EditPatientScreen';
+import PatientDetailScreen from '../screens/PatientDetailScreen';
+import EditMedicalHistoryScreen from '../screens/EditMedicalHistoryScreen';
 import EditMedicationScreen from '../screens/EditMedicationScreen';
 import HomeScreen from '../screens/HomeScreen';
+import MedicalHistoriesScreen, { MedicalHistory } from '../screens/MedicalHistoriesScreen';
 import MedicationsScreen, { Medication } from '../screens/MedicationsScreen';
+import PatientsScreen, { Patient } from '../screens/PatientsScreen';
 
 
 export type DrawerParamList = {
   Home: undefined;
+  Patients: undefined;
+  CreatePatient: undefined;
+  EditPatient: { patient: Patient };
+  PatientDetail: { patient: Patient };
   Cids: undefined;
   CreateCid: undefined;
   EditCid: { cid: Cid };
@@ -26,6 +38,10 @@ export type DrawerParamList = {
   CreateMedication: undefined;
   EditMedication: { medication: Medication };
   MedicationDetail: { medication: Medication };
+  MedicalHistories: undefined;
+  CreateMedicalHistory: undefined;
+  EditMedicalHistory: { history: MedicalHistory };
+  MedicalHistoryDetail: { history: MedicalHistory };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -54,6 +70,29 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
           title: 'Início',
         }}
+      />
+      <Drawer.Screen
+        name="Patients"
+        component={PatientsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} />,
+          title: 'Pacientes',
+        }}
+      />
+      <Drawer.Screen
+        name="CreatePatient"
+        component={CreatePatientScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo paciente' }}
+      />
+      <Drawer.Screen
+        name="EditPatient"
+        component={EditPatientScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar paciente' }}
+      />
+      <Drawer.Screen
+        name="PatientDetail"
+        component={PatientDetailScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Ficha do paciente' }}
       />
       <Drawer.Screen
         name="Cids"
@@ -100,6 +139,29 @@ const DrawerNavigator = () => {
         name="MedicationDetail"
         component={MedicationDetailScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Medicamento' }}
+      />
+      <Drawer.Screen
+        name="MedicalHistories"
+        component={MedicalHistoriesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="book-outline" size={size} color={color} />,
+          title: 'Históricos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateMedicalHistory"
+        component={CreateMedicalHistoryScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo histórico' }}
+      />
+      <Drawer.Screen
+        name="EditMedicalHistory"
+        component={EditMedicalHistoryScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar histórico' }}
+      />
+      <Drawer.Screen
+        name="MedicalHistoryDetail"
+        component={MedicalHistoryDetailScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Histórico' }}
       />
     </Drawer.Navigator>
   );

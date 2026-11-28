@@ -1,5 +1,5 @@
 import {
-  Hash, Menu, NotebookPen, Tablets,
+  Hash, Menu, NotebookPen, Tablets, UserRound,
 } from 'lucide-react-native';
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -12,6 +12,8 @@ const ROW_MIN_WIDTH = 1100;
 
 // Itens do menu: tela da lista, texto, ícone e as telas que deixam o item ativo
 const MENU = [
+  { route: 'Patients', label: 'Pacientes', Icon: UserRound, group: ['Patients', 'CreatePatient', 'EditPatient', 'PatientDetail'] },
+  null,
   { route: 'Cids', label: 'CIDs', Icon: Hash, group: ['Cids', 'CreateCid', 'EditCid', 'CidDetail'] },
   { route: 'Medications', label: 'Medicamentos', Icon: Tablets, group: ['Medications', 'CreateMedication', 'EditMedication', 'MedicationDetail'] },
   { route: 'MedicalHistories', label: 'Históricos', Icon: NotebookPen, group: ['MedicalHistories', 'CreateMedicalHistory', 'EditMedicalHistory', 'MedicalHistoryDetail'] },

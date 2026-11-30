@@ -9,6 +9,10 @@ import CidDetailScreen from '../screens/CidDetailScreen';
 import MedicalHistoryDetailScreen from '../screens/MedicalHistoryDetailScreen';
 import MedicationDetailScreen from '../screens/MedicationDetailScreen';
 import CidsScreen, { Cid } from '../screens/CidsScreen';
+import ConsultDetailScreen from '../screens/ConsultDetailScreen';
+import ConsultsScreen, { Consult } from '../screens/ConsultsScreen';
+import CreateConsultScreen from '../screens/CreateConsultScreen';
+import EditConsultScreen from '../screens/EditConsultScreen';
 import CreateCidScreen from '../screens/CreateCidScreen';
 import CreateMedicalHistoryScreen from '../screens/CreateMedicalHistoryScreen';
 import CreateMedicationScreen from '../screens/CreateMedicationScreen';
@@ -30,6 +34,10 @@ import PatientsScreen, { Patient } from '../screens/PatientsScreen';
 
 export type DrawerParamList = {
   Home: undefined;
+  Consults: undefined;
+  CreateConsult: undefined;
+  EditConsult: { consult: Consult };
+  ConsultDetail: { consult: Consult };
   Patients: undefined;
   CreatePatient: undefined;
   EditPatient: { patient: Patient };
@@ -78,6 +86,29 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
           title: 'Início',
         }}
+      />
+      <Drawer.Screen
+        name="Consults"
+        component={ConsultsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} />,
+          title: 'Consultas',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateConsult"
+        component={CreateConsultScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova consulta' }}
+      />
+      <Drawer.Screen
+        name="EditConsult"
+        component={EditConsultScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar consulta' }}
+      />
+      <Drawer.Screen
+        name="ConsultDetail"
+        component={ConsultDetailScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Consulta' }}
       />
       <Drawer.Screen
         name="Patients"

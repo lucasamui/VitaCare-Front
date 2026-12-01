@@ -6,13 +6,16 @@ import TopBar from '../components/TopBar';
 import { useMobile } from '../components/ui';
 import { fonts } from '../styles';
 import CidDetailScreen from '../screens/CidDetailScreen';
+import ExamDetailScreen from '../screens/ExamDetailScreen';
 import MedicalHistoryDetailScreen from '../screens/MedicalHistoryDetailScreen';
 import MedicationDetailScreen from '../screens/MedicationDetailScreen';
 import CidsScreen, { Cid } from '../screens/CidsScreen';
 import ConsultDetailScreen from '../screens/ConsultDetailScreen';
 import ConsultsScreen, { Consult } from '../screens/ConsultsScreen';
 import CreateConsultScreen from '../screens/CreateConsultScreen';
+import CreateExamScreen from '../screens/CreateExamScreen';
 import EditConsultScreen from '../screens/EditConsultScreen';
+import EditExamScreen from '../screens/EditExamScreen';
 import CreateCidScreen from '../screens/CreateCidScreen';
 import CreateMedicalHistoryScreen from '../screens/CreateMedicalHistoryScreen';
 import CreateMedicationScreen from '../screens/CreateMedicationScreen';
@@ -26,6 +29,7 @@ import EditPatientScreen from '../screens/EditPatientScreen';
 import PatientDetailScreen from '../screens/PatientDetailScreen';
 import EditMedicalHistoryScreen from '../screens/EditMedicalHistoryScreen';
 import EditMedicationScreen from '../screens/EditMedicationScreen';
+import ExamsScreen, { Exam } from '../screens/ExamsScreen';
 import HomeScreen from '../screens/HomeScreen';
 import MedicalHistoriesScreen, { MedicalHistory } from '../screens/MedicalHistoriesScreen';
 import MedicationsScreen, { Medication } from '../screens/MedicationsScreen';
@@ -38,6 +42,10 @@ export type DrawerParamList = {
   CreateConsult: undefined;
   EditConsult: { consult: Consult };
   ConsultDetail: { consult: Consult };
+  Exams: undefined;
+  CreateExam: undefined;
+  EditExam: { exam: Exam };
+  ExamDetail: { exam: Exam };
   Patients: undefined;
   CreatePatient: undefined;
   EditPatient: { patient: Patient };
@@ -109,6 +117,29 @@ const DrawerNavigator = () => {
         name="ConsultDetail"
         component={ConsultDetailScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Consulta' }}
+      />
+      <Drawer.Screen
+        name="Exams"
+        component={ExamsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="flask-outline" size={size} color={color} />,
+          title: 'Exames',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateExam"
+        component={CreateExamScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo exame' }}
+      />
+      <Drawer.Screen
+        name="EditExam"
+        component={EditExamScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar exame' }}
+      />
+      <Drawer.Screen
+        name="ExamDetail"
+        component={ExamDetailScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Exame' }}
       />
       <Drawer.Screen
         name="Patients"

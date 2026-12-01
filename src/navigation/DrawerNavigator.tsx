@@ -34,6 +34,10 @@ import HomeScreen from '../screens/HomeScreen';
 import MedicalHistoriesScreen, { MedicalHistory } from '../screens/MedicalHistoriesScreen';
 import MedicationsScreen, { Medication } from '../screens/MedicationsScreen';
 import PatientsScreen, { Patient } from '../screens/PatientsScreen';
+import CreatePrescriptionScreen from '../screens/CreatePrescriptionScreen';
+import EditPrescriptionScreen from '../screens/EditPrescriptionScreen';
+import PrescriptionDetailScreen from '../screens/PrescriptionDetailScreen';
+import PrescriptionsScreen, { Prescription } from '../screens/PrescriptionsScreen';
 
 
 export type DrawerParamList = {
@@ -46,6 +50,10 @@ export type DrawerParamList = {
   CreateExam: undefined;
   EditExam: { exam: Exam };
   ExamDetail: { exam: Exam };
+  Prescriptions: undefined;
+  CreatePrescription: undefined;
+  EditPrescription: { prescription: Prescription };
+  PrescriptionDetail: { prescription: Prescription };
   Patients: undefined;
   CreatePatient: undefined;
   EditPatient: { patient: Patient };
@@ -140,6 +148,29 @@ const DrawerNavigator = () => {
         name="ExamDetail"
         component={ExamDetailScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Exame' }}
+      />
+      <Drawer.Screen
+        name="Prescriptions"
+        component={PrescriptionsScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="document-text-outline" size={size} color={color} />,
+          title: 'Receitas',
+        }}
+      />
+      <Drawer.Screen
+        name="CreatePrescription"
+        component={CreatePrescriptionScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova receita' }}
+      />
+      <Drawer.Screen
+        name="EditPrescription"
+        component={EditPrescriptionScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar receita' }}
+      />
+      <Drawer.Screen
+        name="PrescriptionDetail"
+        component={PrescriptionDetailScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Receita' }}
       />
       <Drawer.Screen
         name="Patients"

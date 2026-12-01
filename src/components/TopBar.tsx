@@ -1,5 +1,6 @@
+import { DrawerHeaderProps } from '@react-navigation/drawer';
 import {
-  CalendarCheck, Hash, Menu, Microscope, NotebookPen, Tablets, UserRound,
+  BriefcaseMedical, CalendarCheck, Hash, Menu, Microscope, NotebookPen, ScrollText, Tablets, UserRound,
 } from 'lucide-react-native';
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -14,6 +15,7 @@ const ROW_MIN_WIDTH = 1100;
 const MENU = [
   { route: 'Consults', label: 'Consultas', Icon: CalendarCheck, group: ['Consults', 'CreateConsult', 'EditConsult', 'ConsultDetail'] },
   { route: 'Exams', label: 'Exames', Icon: Microscope, group: ['Exams', 'CreateExam', 'EditExam', 'ExamDetail'] },
+  { route: 'Prescriptions', label: 'Receitas', Icon: ScrollText, group: ['Prescriptions', 'CreatePrescription', 'EditPrescription', 'PrescriptionDetail'] },
   null,
   { route: 'Patients', label: 'Pacientes', Icon: UserRound, group: ['Patients', 'CreatePatient', 'EditPatient', 'PatientDetail'] },
   { route: 'Doctors', label: 'Médicos', Icon: BriefcaseMedical, group: ['Doctors', 'CreateDoctor', 'EditDoctor', 'DoctorDetail'] },

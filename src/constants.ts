@@ -1,5 +1,12 @@
-// Endereço da API do Django
-export const API_URL = 'http://localhost:8000/api/';
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
+
+// Endereço da API do Django.
+// No navegador é o próprio computador (localhost). No celular (Expo Go) usamos o IP
+// do computador que está rodando o Expo, o mesmo que aparece no QR Code.
+const expoHost = Constants.expoConfig?.hostUri?.split(':')[0];
+const API_HOST = Platform.OS !== 'web' && expoHost ? expoHost : 'localhost';
+export const API_URL = `http://${API_HOST}:8000/api/`;
 
 // Token de acesso à API (roteiro 13). O valor fica no arquivo .env.local,
 // que não vai para o Git; veja o .env.example.

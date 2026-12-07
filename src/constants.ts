@@ -1,29 +1,47 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
-// Endereço da API do Django.
-// No navegador é o próprio computador (localhost). No celular (Expo Go) usamos o IP
-// do computador que está rodando o Expo, o mesmo que aparece no QR Code.
+// Endereço do servidor Django.
+// - EXPO_PUBLIC_API_URL no .env.local (ex.: https://vitacare-api.onrender.com/) tem prioridade;
+// - no navegador é o próprio computador (localhost);
+// - no celular (Expo Go) usamos o IP do computador que está rodando o Expo, o mesmo do QR Code.
 const expoHost = Constants.expoConfig?.hostUri?.split(':')[0];
 const API_HOST = Platform.OS !== 'web' && expoHost ? expoHost : 'localhost';
-export const API_URL = `http://${API_HOST}:8000/api/`;
+const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
+export const SERVER_URL = envUrl ? envUrl.replace(/\/?$/, '/') : `http://${API_HOST}:8000/`;
+export const API_URL = `${SERVER_URL}api/`;
 
-// Token de acesso à API (roteiro 13). O valor fica no arquivo .env.local,
-// que não vai para o Git; veja o .env.example.
-export const API_TOKEN = process.env.EXPO_PUBLIC_API_TOKEN ?? '';
+// Cabeçalho enviado em todas as chamadas à API.
+// Começa vazio: o token é colocado aqui depois do login (veja src/auth/AuthContext.tsx)
+// e removido no logout. Como as telas usam sempre este mesmo objeto, elas passam
+// a enviar o token automaticamente, sem precisar mudar nada nelas.
+export const AUTH_HEADERS: Record<string, string> = {};
 
-// Cabeçalho enviado em todas as chamadas à API
-export const AUTH_HEADERS = { Authorization: `Token ${API_TOKEN}` };
+export const setAuthToken = (token: string | null) => {
+  if (token) AUTH_HEADERS.Authorization = `Token ${token}`;
+  else delete AUTH_HEADERS.Authorization;
+};
 
-// Chamada à API com limite de tempo: é o mesmo fetch do roteiro, mas se a API não
-// responder em 30 segundos a chamada é cancelada e a tela mostra a mensagem de erro,
-// em vez de ficar carregando para sempre. (30 s porque o banco na nuvem às vezes demora.)
+// Função chamada quando a API responde 401 (token inválido ou revogado): volta para o login
+let onUnauthorized: (() => void) | null = null;
+export const setUnauthorizedHandler = (handler: (() => void) | null) => {
+  onUnauthorized = handler;
+};
+
+// Chamada à API com limite de tempo: se a API não responder em 30 segundos a chamada
+// é cancelada e a tela mostra a mensagem de erro, em vez de ficar carregando para sempre.
+// (30 s porque o banco na nuvem às vezes demora.)
 const API_TIMEOUT = 30000;
 
 export const apiFetch = (url: string, options: RequestInit = {}) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), API_TIMEOUT);
-  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+  return fetch(url, { ...options, signal: controller.signal })
+    .then((res) => {
+      if (res.status === 401 && AUTH_HEADERS.Authorization) onUnauthorized?.();
+      return res;
+    })
+    .finally(() => clearTimeout(timer));
 };
 
 // Lê o JSON da resposta da API. Se a API respondeu com erro (ex.: 401 sem token),

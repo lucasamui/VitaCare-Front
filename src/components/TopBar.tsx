@@ -1,10 +1,11 @@
 import { DrawerHeaderProps } from '@react-navigation/drawer';
 import {
-  BriefcaseMedical, CalendarCheck, Hash, Menu, Microscope, NotebookPen, ScrollText, Tablets, UserRound,
+  BriefcaseMedical, CalendarCheck, Hash, LogOut, Menu, Microscope, NotebookPen, ScrollText, Tablets, UserRound,
 } from 'lucide-react-native';
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAuth } from '../auth/AuthContext';
 import { colors, fonts, WEB_ZOOM } from '../styles';
 import { useMobile } from './ui';
 
@@ -31,6 +32,7 @@ const TopBar = ({ navigation, route }: DrawerHeaderProps) => {
   const mobile = useMobile();
   // espaço do relógio/notch no topo do iPhone (no navegador é 0)
   const { top } = useSafeAreaInsets();
+  const { logout } = useAuth();
 
   const logo = (
     <Pressable style={styles.logo} onPress={() => navigation.navigate('Home')}>
@@ -87,6 +89,15 @@ const TopBar = ({ navigation, route }: DrawerHeaderProps) => {
               </Pressable>
             );
           })}
+          <View style={styles.divider} />
+          <Pressable
+            onPress={logout}
+            accessibilityRole="button"
+            style={(state: any) => [styles.item, state.hovered && styles.itemHover]}
+          >
+            <LogOut size={15} color={colors.danger} />
+            <Text style={[styles.itemText, { color: colors.danger }]}>Sair</Text>
+          </Pressable>
         </View>
       </View>
     </View>

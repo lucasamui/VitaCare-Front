@@ -8,7 +8,7 @@
 
 Aplicativo do **VitaCare**, sistema de gestão de clínica médica. Feito em **React Native + Expo (TypeScript)**, roda no **navegador, Android e iOS** com o mesmo código e consome a API REST do **[VitaCare-Back](https://github.com/lucasamui/VitaCare-Back)** (Django REST Framework).
 
-> Projeto acadêmico desenvolvido em dupla na faculdade, a partir dos roteiros da disciplina. Depois da entrega, foi evoluído com login seguro, integração contínua e configuração de deploy web.
+> Projeto acadêmico desenvolvido na faculdade, a partir dos roteiros da disciplina. Depois da entrega, foi evoluído com login seguro, integração contínua e configuração de deploy web.
 
 <!--
 ## Telas
@@ -120,9 +120,9 @@ assets/images/vitacare.png  # logo
 | Medicamentos | Cadastro de medicamentos |
 | Históricos | Histórico médico dos pacientes |
 
-## Integrantes
+## Autor
 
-- Lucas Veras Amui
+- Lucas Veras Amui ([@lucasamui](https://github.com/lucasamui))
 
 ## Licença
 
